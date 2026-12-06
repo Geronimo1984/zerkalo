@@ -25,6 +25,9 @@ import (
 //go:embed all:frontend
 var assets embed.FS
 
+//go:embed appicon.png
+var appIcon []byte
+
 func main() {
 	if len(os.Args) >= 3 && os.Args[1] == "--run" {
 		os.Exit(headless(os.Args[2]))

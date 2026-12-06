@@ -131,6 +131,7 @@ def main():
 
     png = os.path.join(HERE, "icon.png")
     out.save(png)
+    out.save(os.path.join(HERE, "..", "desktop", "appicon.png"))  # для иконки в Dock
 
     # .icns через iconutil
     with tempfile.TemporaryDirectory() as tmp:

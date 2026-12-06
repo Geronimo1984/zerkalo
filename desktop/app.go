@@ -27,7 +27,10 @@ type App struct {
 
 func newApp() *App { return &App{running: map[string]context.CancelFunc{}} }
 
-func (a *App) startup(ctx context.Context) { a.ctx = ctx }
+func (a *App) startup(ctx context.Context) {
+	a.ctx = ctx
+	setDockIcon(appIcon)
+}
 
 // MirrorView — зеркало с состоянием для окна.
 type MirrorView struct {
