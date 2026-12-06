@@ -72,9 +72,9 @@ func plistPath(id string) string {
 
 func taskName(id string) string { return `ZERKALO\` + id }
 
-// installLaunchd: запуск по интервалу и при подключении любого диска (StartOnMount),
-// с пониженным приоритетом ввода-вывода, чтобы не тормозить работу. ProcessType Standard:
-// при Background macOS душит процесс так, что 40-секундный прогон тянется больше 10 минут.
+// installLaunchd: запуск по интервалу и при подключении любого диска (StartOnMount).
+// Без LowPriorityIO и ProcessType Background: на HDD macOS душит такие процессы,
+// и 40-секундный прогон тянется 5–10 минут. Процессор и так почти не нужен (Nice 5).
 func installLaunchd(id string, intervalMin int, exe string) error {
 	p := plistPath(id)
 	if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
@@ -95,8 +95,7 @@ func installLaunchd(id string, intervalMin int, exe string) error {
 	<key>StartOnMount</key><true/>
 	<key>RunAtLoad</key><false/>
 	<key>ProcessType</key><string>Standard</string>
-	<key>LowPriorityIO</key><true/>
-	<key>Nice</key><integer>10</integer>
+	<key>Nice</key><integer>5</integer>
 	<key>StandardOutPath</key><string>/dev/null</string>
 	<key>StandardErrorPath</key><string>/dev/null</string>
 </dict>
