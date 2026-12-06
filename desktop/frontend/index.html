@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ZERKALO.v1.0-GRN</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="win">
+	<header id="top" style="--wails-draggable:drag">
+		<div class="logo">
+			<div class="logo-main" data-text="ZERKALO">ZERKALO</div>
+			<div class="logo-sub">v1.0 &middot; GRN &middot; MIRROR ENGINE</div>
+		</div>
+		<div class="top-btns" style="--wails-draggable:no-drag">
+			<button class="bev small" id="musicBtn" title="Музыка">&#9835; ON</button>
+			<button class="bev small" id="minBtn" title="Свернуть">_</button>
+			<button class="bev small" id="closeBtn" title="Закрыть">X</button>
+		</div>
+	</header>
+
+	<main>
+		<section class="panel" id="listPanel">
+			<div class="panel-title">[ ЗЕРКАЛА ]</div>
+			<div class="sunken" id="list"></div>
+			<button class="bev wide" id="addBtn">+ НОВОЕ ЗЕРКАЛО</button>
+		</section>
+
+		<section class="panel" id="detailPanel">
+			<div class="panel-title">[ СТАТУС ]</div>
+			<div id="detail" class="sunken">
+				<div class="empty">Нет зеркал.<br>Нажми «+ НОВОЕ ЗЕРКАЛО».</div>
+			</div>
+			<div class="progress-wrap">
+				<div class="progress" id="progress"><div class="progress-fill" id="progressFill"></div></div>
+				<div class="progress-text" id="progressText">ГОТОВ К РАБОТЕ</div>
+			</div>
+			<div class="btn-row">
+				<button class="bev" id="runBtn">КОПИРОВАТЬ</button>
+				<button class="bev" id="stopBtn">СТОП</button>
+				<button class="bev" id="verBtn">ВЕРСИИ</button>
+				<button class="bev" id="editBtn">ИЗМЕНИТЬ</button>
+			</div>
+		</section>
+	</main>
+
+	<section class="panel" id="nfoPanel">
+		<div class="panel-title">[ ZERKALO.NFO ]</div>
+		<pre class="nfo" id="nfo"></pre>
+	</section>
+
+	<footer class="scroller"><div id="scrollText"></div></footer>
+
+	<div id="dialog" class="overlay" hidden>
+		<div class="dlg panel">
+			<div class="panel-title" id="dlgTitle">[ НОВОЕ ЗЕРКАЛО ]</div>
+			<label>НАЗВАНИЕ<input id="fName" placeholder="например: Документы → Backup"></label>
+			<label>ОТКУДА
+				<span class="pick"><input id="fSrc" placeholder="папка-источник"><button class="bev small" data-pick="fSrc">...</button></span>
+			</label>
+			<label>КУДА (ПУСТАЯ ПАПКА НА ДИСКЕ)
+				<span class="pick"><input id="fDst" placeholder="папка зеркала"><button class="bev small" data-pick="fDst">...</button></span>
+			</label>
+			<div class="row3">
+				<label>КАЖДЫЕ, МИН<input id="fInterval" type="number" min="5"></label>
+				<label>ВЕРСИИ, ДНЕЙ<input id="fKeep" type="number" min="0"></label>
+				<label>ТРЕВОГА ЧЕРЕЗ, ДН<input id="fAlert" type="number" min="0"></label>
+			</div>
+			<label>НЕ КОПИРОВАТЬ (ЧЕРЕЗ ЗАПЯТУЮ)<input id="fExcl"></label>
+			<label class="check"><input type="checkbox" id="fEnabled"> АВТОЗАПУСК ВКЛЮЧЁН</label>
+			<div class="dlg-error" id="dlgError"></div>
+			<div class="btn-row">
+				<button class="bev" id="saveBtn">СОХРАНИТЬ</button>
+				<button class="bev" id="delBtn">УДАЛИТЬ</button>
+				<button class="bev" id="cancelBtn">ОТМЕНА</button>
+			</div>
+		</div>
+	</div>
+</div>
+<script src="music.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
